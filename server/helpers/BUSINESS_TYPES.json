@@ -1,0 +1,114 @@
+[
+  {
+    "id": "restaurant",
+    "label": "Restaurant",
+    "category": "Food & Drink",
+    "icon": "🍽️",
+    "keywords": ["restaurant", "dining", "food", "eat", "dine"]
+  },
+  {
+    "id": "cafe",
+    "label": "Café / Coffee Shop",
+    "category": "Food & Drink",
+    "icon": "☕",
+    "keywords": ["cafe", "coffee", "espresso", "latte", "tea"]
+  },
+  {
+    "id": "bakery",
+    "label": "Bakery",
+    "category": "Food & Drink",
+    "icon": "🥖",
+    "keywords": ["bakery", "bread", "pastry", "cake", "bake"]
+  },
+  {
+    "id": "retail",
+    "label": "Retail Store",
+    "category": "Retail",
+    "icon": "🛍️",
+    "keywords": ["retail", "shop", "store", "merchandise"]
+  },
+  {
+    "id": "clothing",
+    "label": "Clothing Store",
+    "category": "Retail",
+    "icon": "👗",
+    "keywords": ["clothing", "fashion", "apparel", "boutique", "dress"]
+  },
+  {
+    "id": "electronics",
+    "label": "Electronics Store",
+    "category": "Retail",
+    "icon": "📱",
+    "keywords": ["electronics", "tech", "gadgets", "computer", "phone"]
+  },
+  {
+    "id": "salon",
+    "label": "Hair Salon",
+    "category": "Health & Beauty",
+    "icon": "💇",
+    "keywords": ["hair", "salon", "haircut", "stylist", "hairdresser"]
+  },
+  {
+    "id": "barbershop",
+    "label": "Barbershop",
+    "category": "Health & Beauty",
+    "icon": "💈",
+    "keywords": ["barber", "barbershop", "men haircut", "shave", "fade"]
+  },
+  {
+    "id": "spa",
+    "label": "Spa / Massage",
+    "category": "Health & Beauty",
+    "icon": "💆",
+    "keywords": ["spa", "massage", "wellness", "relaxation", "facial"]
+  },
+  {
+    "id": "pharmacy",
+    "label": "Pharmacy",
+    "category": "Medical",
+    "icon": "💊",
+    "keywords": ["pharmacy", "drugstore", "medicine", "prescription", "chemist"]
+  },
+  {
+    "id": "dentist",
+    "label": "Dental Clinic",
+    "category": "Medical",
+    "icon": "🦷",
+    "keywords": ["dentist", "dental", "teeth", "orthodontist", "oral"]
+  },
+  {
+    "id": "clinic",
+    "label": "Medical Clinic",
+    "category": "Medical",
+    "icon": "🏥",
+    "keywords": ["clinic", "doctor", "medical", "urgent care", "health"]
+  },
+  {
+    "id": "gym",
+    "label": "Gym / Fitness Center",
+    "category": "Fitness",
+    "icon": "🏋️",
+    "keywords": ["gym", "fitness", "workout", "weights", "exercise"]
+  },
+  {
+    "id": "yoga",
+    "label": "Yoga / Pilates Studio",
+    "category": "Fitness",
+    "icon": "🧘",
+    "keywords": ["yoga", "pilates", "stretch", "mindfulness", "meditation"]
+  },
+  {
+    "id": "martial_arts",
+    "label": "Martial Arts Studio",
+    "category": "Fitness",
+    "icon": "🥋",
+    "keywords": [
+      "martial arts",
+      "karate",
+      "boxing",
+      "mma",
+      "kickboxing",
+      "judo"
+    ]
+  }
+]
