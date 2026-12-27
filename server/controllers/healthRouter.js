@@ -4,8 +4,8 @@ healthRouter.get("/", (req, res) => {
   res.json({
     status: "ok",
     mapsAPI: config.gmapsAPI ? "configured" : "missing",
-    cencusAPI: config.gmapsAPI ? "configured" : "missing",
-    grokAPI: config.gmapsAPI ? "configured" : "missing",
+    cencusAPI: config.censusAPI ? "configured" : "missing",
+    grokAPI: config.grokAPI ? "configured" : "missing",
   });
 });
 module.exports = healthRouter;
