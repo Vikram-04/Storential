@@ -1,8 +1,144 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import apiService from "./services/api";
-const MapArea = () => <main className="map-area">Map</main>;
-const Sidebar = ({ pin }) => {
-  const [radius, setRadius] = useState(3);
+import {
+  useJsApiLoader,
+  GoogleMap,
+  Marker,
+  Circle,
+} from "@react-google-maps/api";
+
+const MapArea = ({ pin, setPin, theme, radius }) => {
+  const mapRef = useRef();
+  const { isLoaded } = useJsApiLoader({
+    googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+  });
+  const mapStyle = { width: "100%", height: "100%" };
+  const defaultCenter = { lat: 13.1036, lng: 77.6229 };
+
+  const darkMapStyle = [
+    { elementType: "geometry", stylers: [{ color: "#0d1117" }] },
+    { elementType: "labels.text.fill", stylers: [{ color: "#5a6a85" }] },
+    { elementType: "labels.text.stroke", stylers: [{ color: "#0a0d13" }] },
+    {
+      featureType: "water",
+      elementType: "geometry.fill",
+      stylers: [{ color: "#060910" }],
+    },
+    {
+      featureType: "road",
+      elementType: "geometry",
+      stylers: [{ color: "#182035" }],
+    },
+    {
+      featureType: "road",
+      elementType: "geometry.stroke",
+      stylers: [{ color: "#111827" }],
+    },
+    {
+      featureType: "road.highway",
+      elementType: "geometry",
+      stylers: [{ color: "#1e2d4a" }],
+    },
+    {
+      featureType: "poi",
+      elementType: "geometry",
+      stylers: [{ color: "#141c2a" }],
+    },
+    {
+      featureType: "poi.park",
+      elementType: "geometry.fill",
+      stylers: [{ color: "#0b1218" }],
+    },
+    {
+      featureType: "transit",
+      elementType: "geometry",
+      stylers: [{ color: "#141a26" }],
+    },
+  ];
+
+  const lightMapStyle = [
+    { elementType: "geometry", stylers: [{ color: "#f5f5f5" }] },
+    { elementType: "labels.text.fill", stylers: [{ color: "#616161" }] },
+    {
+      featureType: "water",
+      elementType: "geometry",
+      stylers: [{ color: "#c9d6e3" }],
+    },
+    {
+      featureType: "road",
+      elementType: "geometry",
+      stylers: [{ color: "#ffffff" }],
+    },
+    {
+      featureType: "road.highway",
+      elementType: "geometry",
+      stylers: [{ color: "#dadce0" }],
+    },
+    {
+      featureType: "poi",
+      elementType: "geometry",
+      stylers: [{ color: "#e8ebe4" }],
+    },
+    {
+      featureType: "poi.park",
+      elementType: "geometry.fill",
+      stylers: [{ color: "#d4edda" }],
+    },
+  ];
+
+  const onMapClick = useCallback((e) => {
+    setPin({ lat: e.latLng.lat(), lng: e.latLng.lng() });
+    console.log(e.latLng.lat());
+  }, []);
+
+  return (
+    <main className="map-area">
+      {pin && (
+        <div className="map-chip">
+          Selected
+          <div className="coords">
+            {pin.lat.toFixed(4)}, {pin.lng.toFixed(4)}
+          </div>
+        </div>
+      )}
+      {isLoaded ? (
+        <GoogleMap
+          mapContainerStyle={mapStyle}
+          center={pin || defaultCenter}
+          zoom={13}
+          options={{
+            disableDefaultUI: true,
+            zoomControl: true,
+            styles: theme === "dark" ? darkMapStyle : lightMapStyle,
+          }}
+          onClick={onMapClick}
+          onLoad={(m) => {
+            mapRef.current = m;
+          }}
+        >
+          {pin && (
+            <>
+              <Marker position={pin} />
+              <Circle center={pin} radius={radius * 1000} />
+            </>
+          )}
+        </GoogleMap>
+      ) : (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            height: "100%",
+          }}
+        >
+          Loading Map...
+        </div>
+      )}
+    </main>
+  );
+};
+const Sidebar = ({ pin, radius, setRadius }) => {
   const [query, setQuery] = useState("");
   const [selectedType, setSelectedType] = useState("");
   const [showDD, setShowDD] = useState(false);
@@ -17,7 +153,8 @@ const Sidebar = ({ pin }) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(async () => {
       try {
-        const r = apiService.getBusinesses(query);
+        const r = await apiService.getBusinesses(query);
+        console.log(r);
         setSuggestions(r.results || []);
         setShowDD(true);
       } catch (e) {
@@ -26,6 +163,12 @@ const Sidebar = ({ pin }) => {
     }, 100);
     return () => clearTimeout(timer.current);
   }, [query]);
+
+  const pick = (t) => {
+    setSelectedType(t);
+    setQuery("");
+    setShowDD(false);
+  };
 
   return (
     <aside className="sidebar">
@@ -116,6 +259,7 @@ const Sidebar = ({ pin }) => {
 function App() {
   const [theme, setTheme] = useState("dark");
   const [pin, setPin] = useState(null);
+  const [radius, setRadius] = useState(3);
   return (
     <div className="app">
       <header className="header">
@@ -139,8 +283,8 @@ function App() {
         </div>
       </header>
 
-      <MapArea />
-      <Sidebar pin={pin} />
+      <MapArea pin={pin} setPin={setPin} radius={radius} theme={theme} />
+      <Sidebar pin={pin} radius={radius} setRadius={setRadius} />
     </div>
   );
 }
